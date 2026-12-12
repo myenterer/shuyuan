@@ -1,0 +1,71 @@
+{
+  "shuyuan": [
+    {
+      "bookWorld": {},
+      "chapterDetail": {
+        "actionID": "chapterDetail",
+        "content": "//div[@class='txtnav']/text() || //div[@id='txtcontent']/text() || //div[@class='content']/text()",
+        "parserID": "DOM",
+        "removeHtmlKeys": "script,style,div,a,p",
+        "replaceString": [
+          {
+            "first": "台湾小说网.*最新章节！|一秒记住.*免费阅读！|本章未完，请点击下一页继续阅读！",
+            "second": ""
+          }
+        ],
+        "validConfig": ""
+      },
+      "chapterList": {
+        "actionID": "chapterList",
+        "list": "//div[@id='catalog']//ul/li/a || //div[@class='quanshu']//ul/li/a || //dl[@class='chapterlist']/dd/a",
+        "parserID": "DOM",
+        "title": "text()",
+        "url": "@href",
+        "validConfig": ""
+      },
+      "detailInfo": {
+        "actionID": "detailInfo",
+        "author": "//div[@class='booknav2']/p[1]/a/text() || //meta[@property='og:novel:author']/@content",
+        "cover": "//div[@class='bookimg2']/img/@src || //meta[@property='og:image']/@content",
+        "desc": "//div[@class='navtxt']/p/text() || //meta[@property='og:description']/@content",
+        "parserID": "DOM",
+        "status": "//div[@class='booknav2']/p[3]/text() || //meta[@property='og:novel:status']/@content",
+        "title": "//div[@class='booknav2']/h1/a/text() || //meta[@property='og:novel:book_name']/@content",
+        "validConfig": ""
+      },
+      "enable": 1,
+      "httpConfigs": {
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+        },
+        "useCookies": 1
+      },
+      "lastModifyTime": "1733961600",
+      "responseType": 0,
+      "searchShudan": {},
+      "searchWorld": {
+        "actionID": "searchWorld",
+        "author": ".//label[1]/text() || .//span[@class='author']/text()",
+        "cover": ".//img/@data-src || .//img/@src",
+        "desc": ".//ol[@class='ellipsis_2']/text() || .//p[@class='intro']/text()",
+        "detailUrl": ".//h3/a/@href || .//a[1]/@href",
+        "list": "//div[@class='newbox']/ul/li || //div[@class='bookbox']",
+        "method": "POST",
+        "parserID": "DOM",
+        "postParams": {
+          "searchkey": "%@keyWord",
+          "searchtype": "all"
+        },
+        "requestUrl": "https://twkan.com/search.htm",
+        "title": ".//h3/a/text() || .//h4/a/text()",
+        "validConfig": ""
+      },
+      "shudanDetail": {},
+      "shudanList": {},
+      "sourceName": "台湾小说网",
+      "sourceType": "text",
+      "sourceUrl": "https://twkan.com",
+      "weight": 90
+    }
+  ]
+}
